@@ -2,8 +2,8 @@
 
 Read docs/PLAN.md first. It holds the vision, staged roadmap and stage 1 architecture.
 
-Current state: the code still implements the original open-registration app (React, Hono, tRPC, MySQL). The agreed direction is a stage 1 rebuild: a static site with a curated BBC World Service show list and a forgiving search box. Edward is the only person who adds entries.
+Current state: stage 1 is built on this branch. Static React and Vite site, show list in src/data/shows.json, forgiving search, wa.me button, deploys on Cloudflare Pages. The old server, database and registration pages are removed here (still on main).
 
-Next step: build stage 1 on this branch (stage1-rebuild). Keep main untouched until Edward approves.
+Next step: fill src/data/shows.json with numbers Edward provides or approves. Never invent numbers.
 
 Owner preferences: plain language, short answers, one step at a time, no em dashes.

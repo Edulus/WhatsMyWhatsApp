@@ -1,52 +1,55 @@
-# WhatsMyWhatsApp
+# What's My WhatsApp
 
-### ~ 3 Words to Represent Your WhatsApp Contact Info ~
+A radio listener types the name of a show and taps once to open a WhatsApp chat with it.
+Stage 1 covers BBC World Service programmes. See `docs/PLAN.md` for the vision and roadmap.
 
-WhatsMyWhatsApp is a web app that makes it possible to easily and simply share your WhatsApp contact info over audio-only channels such as radio shows, telephone calls or verbal-only communications.
+## How it works
 
-It does this by allowing users to register three easily remembered words and associate them with their WhatsApp contact info.
+- A static website: React, TypeScript, Vite and Tailwind. No server, no database.
+- The show list lives in `src/data/shows.json`. Only Edward edits it.
+- Search forgives misspellings and partial names (Fuse.js).
+- The button opens WhatsApp with a `https://wa.me/<number>` click-to-chat link.
 
-Receivers of this info can then use those 3 words to look up the provider's contact information in the directory. They are served the provider's phone number and a QR code which opens a WhatsApp chat directly.
+## Adding or updating a show
 
-## Status: Functional ✅
+Edit `src/data/shows.json`. Each entry:
 
-The original non-functional HTML & CSS mock-up (see git history) has been rebuilt as a fullstack app:
+```json
+{
+  "name": "Crowd Science",
+  "whatsapp": "447700900123",
+  "lastChecked": "2026-12-10",
+  "aliases": ["optional other names"]
+}
+```
 
-- **Frontend**: React + TypeScript + Vite + Tailwind CSS
-- **Backend**: Hono + tRPC (end-to-end type safety)
-- **Database**: MySQL via Drizzle ORM
-- **QR codes**: `qrcode.react` (encodes a `wa.me` chat link)
+- `whatsapp`: international format, digits only, no `+` or spaces.
+- `lastChecked`: the date you confirmed the number on a public BBC page, `YYYY-MM-DD`.
+- `aliases` is optional.
+
+Run `npm test` before pushing. It checks every entry is complete and that no name is repeated.
 
 ## Development
 
 ```bash
 npm install
-cp .env.example .env   # fill in DATABASE_URL etc.
-npm run db:push        # create/sync database tables
-npm run dev            # http://localhost:3000
+npm run dev     # http://localhost:3000
+npm test
+npm run build   # writes the site to dist/
 ```
 
-## Production
+## Deploying on Cloudflare Pages
 
-```bash
-npm run build
-npm start
-```
+Connect the repo in Cloudflare Pages with these settings:
 
-Or with Docker:
+- Framework preset: Vite (or None)
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Node version: 22 (set by `.node-version`)
 
-```bash
-docker build -t whatsmywhatsapp .
-docker run -p 3000:3000 --env-file .env whatsmywhatsapp
-```
+Every push to the chosen branch then redeploys the site.
 
-## Project layout
+## History
 
-| Path | Purpose |
-|------|---------|
-| `src/pages/` | Home, GetWords (register), Lookup |
-| `api/words-router.ts` | tRPC router: `words.register`, `words.lookup` |
-| `api/queries/` | Database queries (Drizzle) |
-| `db/schema.ts` | `entries` table definition |
-
-= END =
+The original open-registration app (three words per contact, Hono, tRPC and MySQL) is on `main` and in git history.
+It may return at stage 3.
