@@ -1,9 +1,6 @@
 import { useMemo, useState } from "react";
 import { searchShows, waLink, type Show } from "@/lib/shows";
-
-function formatNumber(digits: string): string {
-  return `+${digits}`;
-}
+import { formatNumber } from "@/lib/numbers";
 
 function formatDate(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);
