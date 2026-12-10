@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { makeSearcher, normalise, waLink, shows, type Show } from "./shows";
+import { makeSearcher, normalise, searchShows, waLink, shows, type Show } from "./shows";
 
 // Placeholder numbers for tests only. Never copy these into shows.json.
 const sample: Show[] = [
@@ -37,11 +37,18 @@ describe("helpers", () => {
 });
 
 describe("shows.json", () => {
+  it("finds real shows from forgiving input", () => {
+    expect(searchShows("outlok")[0]?.name).toBe("Outlook");
+    expect(searchShows("global story")[0]?.name).toBe("The Global Story");
+    expect(searchShows("busness daily")[0]?.name).toBe("Business Daily");
+    expect(searchShows("techlife")[0]?.name).toBe("Tech Life");
+  });
   it("every entry is complete and well formed", () => {
     for (const s of shows) {
       expect(s.name.trim()).not.toBe("");
       expect(s.whatsapp).toMatch(/^\d{8,15}$/);
       expect(s.lastChecked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (s.source) expect(s.source).toMatch(/^https?:\/\//);
     }
   });
   it("has no duplicate names", () => {

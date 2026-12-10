@@ -18,6 +18,7 @@ function ShowResult({ show, best }: { show: Show; best: boolean }) {
         {show.name}
       </p>
       <p className="text-lg mt-1 tracking-wide text-[#075e54]">{formatNumber(show.whatsapp)}</p>
+      {show.note && <p className="text-base mt-2 italic">{show.note}</p>}
       <a href={waLink(show)} target="_blank" rel="noopener noreferrer" className="wmw-btn mt-4">
         💬 Message on WhatsApp
       </a>

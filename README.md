@@ -19,13 +19,15 @@ Edit `src/data/shows.json`. Each entry:
   "name": "Crowd Science",
   "whatsapp": "447700900123",
   "lastChecked": "2026-12-10",
-  "aliases": ["optional other names"]
+  "aliases": ["optional other names"],
+  "note": "optional tip shown to listeners",
+  "source": "optional URL where you found the number"
 }
 ```
 
 - `whatsapp`: international format, digits only, no `+` or spaces.
 - `lastChecked`: the date you confirmed the number on a public BBC page, `YYYY-MM-DD`.
-- `aliases` is optional.
+- `aliases`, `note` and `source` are optional. `source` is for your records and is not shown on the site.
 
 Run `npm test` before pushing. It checks every entry is complete and that no name is repeated.
 

@@ -11,6 +11,10 @@ export type Show = {
   lastChecked: string;
   /** Optional: other names listeners might type, e.g. a short form. */
   aliases?: string[];
+  /** Optional: a tip shown to listeners, e.g. what to start the message with. */
+  note?: string;
+  /** Optional: public page where the number was found. Not shown on the site. */
+  source?: string;
 };
 
 export const shows: Show[] = showsData as Show[];

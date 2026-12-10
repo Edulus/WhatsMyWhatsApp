@@ -1,1 +1,108 @@
-[]
+[
+  {
+    "name": "Outside Source",
+    "whatsapp": "447730751925",
+    "lastChecked": "2026-12-10",
+    "source": "https://www.bbc.com/programmes/p01k2bx3"
+  },
+  {
+    "name": "Outlook",
+    "whatsapp": "443306782707",
+    "lastChecked": "2026-12-10",
+    "source": "https://bbc.co.uk/programmes/articles/kPhfJwBwRWrSGnjJZlRJdL/getting-in-touch-with-outlook"
+  },
+  {
+    "name": "Lives Less Ordinary",
+    "whatsapp": "443306782784",
+    "lastChecked": "2026-12-10",
+    "source": "http://www.listenersguide.org.uk/bbc/?station=worldserviceradio"
+  },
+  {
+    "name": "World Business Report",
+    "whatsapp": "443306783033",
+    "lastChecked": "2026-12-10",
+    "aliases": [
+      "WBR"
+    ],
+    "source": "http://www.bbc.co.uk/programmes/articles/5b9gtcCpB6673T3LLPYfqrs/contact-world-business-report-and-business-matters"
+  },
+  {
+    "name": "Business Matters",
+    "whatsapp": "443306783033",
+    "lastChecked": "2026-12-10",
+    "source": "http://www.bbc.co.uk/programmes/articles/5b9gtcCpB6673T3LLPYfqrs/contact-world-business-report-and-business-matters"
+  },
+  {
+    "name": "Business Daily",
+    "whatsapp": "443306783033",
+    "lastChecked": "2026-12-10",
+    "note": "Start your message with \"Business Daily\".",
+    "source": "http://www.bbc.co.uk/programmes/articles/2QGJ0k6cfbBrGSxQqWY9Kvw/contact-business-daily"
+  },
+  {
+    "name": "Tech Life",
+    "whatsapp": "443301230320",
+    "lastChecked": "2026-12-10",
+    "aliases": [
+      "TechLife"
+    ],
+    "source": "https://www.bbc.com/programmes/p01plr2p"
+  },
+  {
+    "name": "The Global Story",
+    "whatsapp": "443301239480",
+    "lastChecked": "2026-12-10",
+    "aliases": [
+      "Global Story"
+    ],
+    "source": "https://www.bbc.co.uk/programmes/w3ct6dv7"
+  },
+  {
+    "name": "More than the Score",
+    "whatsapp": "448000320470",
+    "lastChecked": "2026-12-10",
+    "aliases": [
+      "More Than The Score"
+    ],
+    "source": "https://www.bbc.co.uk/programmes/articles/364g84pZT3z37VpcGX9YFDS/getting-in-touch-with-us"
+  },
+  {
+    "name": "Dear Daughter",
+    "whatsapp": "448000304404",
+    "lastChecked": "2026-12-10",
+    "source": "https://www.bbc.co.uk/programmes/articles/3ZFHNV8v7qgTm1zbKbkwsvR/dear-daughter-privacy-notice"
+  },
+  {
+    "name": "This Is Africa",
+    "whatsapp": "448000321721",
+    "lastChecked": "2026-12-10",
+    "source": "http://www.listenersguide.org.uk/bbc/?station=worldserviceradio"
+  },
+  {
+    "name": "Focus on Africa",
+    "whatsapp": "254791269243",
+    "lastChecked": "2026-12-10",
+    "source": "https://podcasts.apple.com/podcast/id263570559?i=1000796159187"
+  },
+  {
+    "name": "Where To Be A Woman",
+    "whatsapp": "443301239459",
+    "lastChecked": "2026-12-10",
+    "source": "http://www.listenersguide.org.uk/bbc/?station=worldserviceradio"
+  },
+  {
+    "name": "The Mangione Trial",
+    "whatsapp": "443306783363",
+    "lastChecked": "2026-12-10",
+    "aliases": [
+      "Mangione Trial"
+    ],
+    "source": "http://www.listenersguide.org.uk/bbc/?station=worldserviceradio"
+  },
+  {
+    "name": "Good Bad Billionaire",
+    "whatsapp": "19176861176",
+    "lastChecked": "2026-12-10",
+    "source": "http://www.listenersguide.org.uk/bbc/?station=worldserviceradio"
+  }
+]
