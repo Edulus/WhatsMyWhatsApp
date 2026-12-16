@@ -7,7 +7,7 @@ Stage 1 covers BBC World Service programmes. See `docs/PLAN.md` for the vision a
 
 - A static website: React, TypeScript, Vite and Tailwind. No server, no database.
 - The show list lives in `src/data/shows.json`. Only Edward edits it.
-- Search forgives misspellings and partial names (Fuse.js).
+- Search forgives misspellings and partial names (Fuse.js). Typing a station, like "BBC", lists all its shows.
 - The button opens WhatsApp with a `https://wa.me/<number>` click-to-chat link.
 
 ## Adding or updating a show
@@ -16,7 +16,8 @@ Edit `src/data/shows.json`. Each entry:
 
 ```json
 {
-  "name": "Crowd Science",
+  "name": "Outlook",
+  "station": "BBC World Service",
   "whatsapp": "447700900123",
   "lastChecked": "2026-12-10",
   "aliases": ["optional other names"],
@@ -25,6 +26,7 @@ Edit `src/data/shows.json`. Each entry:
 }
 ```
 
+- `station`: the broadcaster. Typing it (or its start, like "BBC") lists all its shows.
 - `whatsapp`: international format, digits only, no `+` or spaces.
 - `lastChecked`: the date you confirmed the number on a public BBC page, `YYYY-MM-DD`.
 - `aliases`, `note` and `source` are optional. `source` is for your records and is not shown on the site.

@@ -1,15 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { makeSearcher, normalise, searchShows, waLink, shows, type Show } from "./shows";
 
-// Placeholder numbers for tests only. Never copy these into shows.json.
+// Placeholder numbers and stations for tests only. Never copy these into shows.json.
+const ws = "BBC World Service";
 const sample: Show[] = [
-  { name: "Crowd Science", whatsapp: "10000000001", lastChecked: "2026-01-01" },
-  { name: "Newsday", whatsapp: "10000000002", lastChecked: "2026-01-01" },
-  { name: "The Food Chain", whatsapp: "10000000003", lastChecked: "2026-01-01" },
-  { name: "Outlook", whatsapp: "10000000004", lastChecked: "2026-01-01", aliases: ["Outlook World Service"] },
+  { name: "Crowd Science", station: ws, whatsapp: "10000000001", lastChecked: "2026-01-01" },
+  { name: "Newsday", station: ws, whatsapp: "10000000002", lastChecked: "2026-01-01" },
+  { name: "The Food Chain", station: ws, whatsapp: "10000000003", lastChecked: "2026-01-01" },
+  { name: "Outlook", station: ws, whatsapp: "10000000004", lastChecked: "2026-01-01", aliases: ["Outlook Weekly"] },
+  { name: "World Business Report", station: ws, whatsapp: "10000000005", lastChecked: "2026-01-01" },
+  { name: "Woman's Hour", station: "BBC Radio 4", whatsapp: "10000000006", lastChecked: "2026-01-01" },
 ];
 const search = makeSearcher(sample);
-const top = (q: string) => search(q)[0]?.name;
+const names = (q: string) => search(q).shows.map((s) => s.name);
+const top = (q: string) => names(q)[0];
 
 describe("search", () => {
   it("finds exact names", () => expect(top("Crowd Science")).toBe("Crowd Science"));
@@ -23,10 +27,39 @@ describe("search", () => {
     expect(top("crowd")).toBe("Crowd Science");
     expect(top("food chain")).toBe("The Food Chain");
   });
-  it("matches aliases", () => expect(top("outlook world")).toBe("Outlook"));
+  it("matches aliases", () => expect(top("outlook weekly")).toBe("Outlook"));
   it("returns nothing for very short or unrelated input", () => {
-    expect(search("c")).toEqual([]);
-    expect(search("zzzzqqqq")).toEqual([]);
+    expect(names("c")).toEqual([]);
+    expect(names("zzzzqqqq")).toEqual([]);
+  });
+});
+
+describe("station search", () => {
+  it("bbc lists every BBC show, sorted by name", () => {
+    const r = search("Bbc");
+    expect(r.mode).toBe("station");
+    expect(r.shows).toHaveLength(6);
+    expect(r.shows[0].name).toBe("Crowd Science");
+    expect(r.mode === "station" && r.label).toBe("BBC");
+  });
+  it("bbc world service narrows the list", () => {
+    const r = search("BBC World Service");
+    expect(r.mode).toBe("station");
+    expect(r.shows).toHaveLength(5);
+    expect(r.mode === "station" && r.label).toBe("BBC World Service");
+  });
+  it("works while typing and without the brand", () => {
+    expect(search("bbc wor").shows).toHaveLength(5);
+    expect(search("world service").shows).toHaveLength(5);
+    expect(search("bbc radio").shows.map((s) => s.name)).toEqual(["Woman's Hour"]);
+  });
+  it("does not treat a show name as a station", () => {
+    expect(search("world business").mode).toBe("name");
+    expect(top("world business")).toBe("World Business Report");
+  });
+  it("searches within a station", () => {
+    expect(search("bbc outlok").mode).toBe("name");
+    expect(top("bbc outlok")).toBe("Outlook");
   });
 });
 
@@ -38,14 +71,17 @@ describe("helpers", () => {
 
 describe("shows.json", () => {
   it("finds real shows from forgiving input", () => {
-    expect(searchShows("outlok")[0]?.name).toBe("Outlook");
-    expect(searchShows("global story")[0]?.name).toBe("The Global Story");
-    expect(searchShows("busness daily")[0]?.name).toBe("Business Daily");
-    expect(searchShows("techlife")[0]?.name).toBe("Tech Life");
+    const first = (q: string) => searchShows(q).shows[0]?.name;
+    expect(first("outlok")).toBe("Outlook");
+    expect(first("global story")).toBe("The Global Story");
+    expect(first("busness daily")).toBe("Business Daily");
+    expect(first("techlife")).toBe("Tech Life");
+    expect(searchShows("bbc").shows).toHaveLength(shows.length);
   });
   it("every entry is complete and well formed", () => {
     for (const s of shows) {
       expect(s.name.trim()).not.toBe("");
+      expect(s.station.trim()).not.toBe("");
       expect(s.whatsapp).toMatch(/^\d{8,15}$/);
       expect(s.lastChecked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       if (s.source) expect(s.source).toMatch(/^https?:\/\//);

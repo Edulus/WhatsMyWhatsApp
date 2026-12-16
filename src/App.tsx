@@ -24,9 +24,30 @@ function ShowResult({ show, best }: { show: Show; best: boolean }) {
   );
 }
 
+function StationRow({ show }: { show: Show }) {
+  return (
+    <li className="flex items-center justify-between gap-3 border-t border-[#128c7e33] py-3 first:border-t-0">
+      <div className="text-left">
+        <p className="text-lg font-bold text-[#075e54] leading-tight">{show.name}</p>
+        <p className="text-sm text-[#4a4a4a]">{formatNumber(show.whatsapp)}</p>
+      </div>
+      <a
+        href={waLink(show)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="wmw-btn shrink-0 !px-4 !py-2 !text-base"
+        aria-label={`Message ${show.name} on WhatsApp`}
+      >
+        💬 Message
+      </a>
+    </li>
+  );
+}
+
 export default function App() {
   const [query, setQuery] = useState("");
-  const results = useMemo(() => searchShows(query, 3), [query]);
+  const result = useMemo(() => searchShows(query), [query]);
+  const results = result.shows;
   const typed = query.trim().length >= 2;
 
   return (
@@ -40,7 +61,11 @@ export default function App() {
           <span className="text-[#097d70] font-bold italic">WhatsApp</span> in one tap.
         </p>
 
-        <form className="mt-6 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()} role="search">
+        <form className="mt-6 max-w-md mx-auto" onSubmit={(e) => {
+            e.preventDefault();
+            // Close the phone keyboard so the results are visible.
+            (document.activeElement as HTMLElement | null)?.blur();
+          }} role="search">
           <label className="wmw-label text-center" htmlFor="search">
             Who are you trying to find?
           </label>
@@ -48,7 +73,7 @@ export default function App() {
             id="search"
             type="search"
             className="wmw-input"
-            placeholder="e.g. Crowd Science"
+            placeholder="e.g. Outlook, or BBC"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
@@ -60,7 +85,19 @@ export default function App() {
         </form>
 
         <div className="mt-8" aria-live="polite">
-          {typed && results.length > 0 && (
+          {typed && result.mode === "station" && (
+            <>
+              <p className="text-center text-xl font-bold text-[#075e54] mb-3">
+                {result.label}: {results.length} {results.length === 1 ? "show" : "shows"}
+              </p>
+              <ul>
+                {results.map((show) => (
+                  <StationRow key={show.name} show={show} />
+                ))}
+              </ul>
+            </>
+          )}
+          {typed && result.mode === "name" && results.length > 0 && (
             <ul className="space-y-5">
               {results.map((show, i) => (
                 <ShowResult key={show.name} show={show} best={i === 0} />

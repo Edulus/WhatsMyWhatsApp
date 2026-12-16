@@ -1,24 +1,28 @@
 [
   {
     "name": "Outside Source",
+    "station": "BBC World Service",
     "whatsapp": "447730751925",
     "lastChecked": "2026-12-10",
     "source": "https://www.bbc.com/programmes/p01k2bx3"
   },
   {
     "name": "Outlook",
+    "station": "BBC World Service",
     "whatsapp": "443306782707",
     "lastChecked": "2026-12-10",
     "source": "https://bbc.co.uk/programmes/articles/kPhfJwBwRWrSGnjJZlRJdL/getting-in-touch-with-outlook"
   },
   {
     "name": "Lives Less Ordinary",
+    "station": "BBC World Service",
     "whatsapp": "443306782784",
     "lastChecked": "2026-12-10",
     "source": "http://www.listenersguide.org.uk/bbc/?station=worldserviceradio"
   },
   {
     "name": "World Business Report",
+    "station": "BBC World Service",
     "whatsapp": "443306783033",
     "lastChecked": "2026-12-10",
     "aliases": [
@@ -28,12 +32,14 @@
   },
   {
     "name": "Business Matters",
+    "station": "BBC World Service",
     "whatsapp": "443306783033",
     "lastChecked": "2026-12-10",
     "source": "http://www.bbc.co.uk/programmes/articles/5b9gtcCpB6673T3LLPYfqrs/contact-world-business-report-and-business-matters"
   },
   {
     "name": "Business Daily",
+    "station": "BBC World Service",
     "whatsapp": "443306783033",
     "lastChecked": "2026-12-10",
     "note": "Start your message with \"Business Daily\".",
@@ -41,6 +47,7 @@
   },
   {
     "name": "Tech Life",
+    "station": "BBC World Service",
     "whatsapp": "443301230320",
     "lastChecked": "2026-12-10",
     "aliases": [
@@ -50,6 +57,7 @@
   },
   {
     "name": "The Global Story",
+    "station": "BBC World Service",
     "whatsapp": "443301239480",
     "lastChecked": "2026-12-10",
     "aliases": [
@@ -59,6 +67,7 @@
   },
   {
     "name": "More than the Score",
+    "station": "BBC World Service",
     "whatsapp": "448000320470",
     "lastChecked": "2026-12-10",
     "aliases": [
@@ -68,30 +77,35 @@
   },
   {
     "name": "Dear Daughter",
+    "station": "BBC World Service",
     "whatsapp": "448000304404",
     "lastChecked": "2026-12-10",
     "source": "https://www.bbc.co.uk/programmes/articles/3ZFHNV8v7qgTm1zbKbkwsvR/dear-daughter-privacy-notice"
   },
   {
     "name": "This Is Africa",
+    "station": "BBC World Service",
     "whatsapp": "448000321721",
     "lastChecked": "2026-12-10",
     "source": "http://www.listenersguide.org.uk/bbc/?station=worldserviceradio"
   },
   {
     "name": "Focus on Africa",
+    "station": "BBC World Service",
     "whatsapp": "254791269243",
     "lastChecked": "2026-12-10",
     "source": "https://podcasts.apple.com/podcast/id263570559?i=1000796159187"
   },
   {
     "name": "Where To Be A Woman",
+    "station": "BBC World Service",
     "whatsapp": "443301239459",
     "lastChecked": "2026-12-10",
     "source": "http://www.listenersguide.org.uk/bbc/?station=worldserviceradio"
   },
   {
     "name": "The Mangione Trial",
+    "station": "BBC World Service",
     "whatsapp": "443306783363",
     "lastChecked": "2026-12-10",
     "aliases": [
@@ -101,6 +115,7 @@
   },
   {
     "name": "Good Bad Billionaire",
+    "station": "BBC World Service",
     "whatsapp": "19176861176",
     "lastChecked": "2026-12-10",
     "source": "http://www.listenersguide.org.uk/bbc/?station=worldserviceradio"
