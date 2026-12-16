@@ -77,6 +77,11 @@ describe("shows.json", () => {
     expect(first("busness daily")).toBe("Business Daily");
     expect(first("techlife")).toBe("Tech Life");
     expect(searchShows("bbc").shows).toHaveLength(shows.length);
+    expect(first("feedbak")).toBe("Feedback");
+    const ws = searchShows("bbc world service").shows;
+    expect(ws.length).toBe(shows.filter((s) => s.station === "BBC World Service").length);
+    expect(ws.map((s) => s.name)).not.toContain("Feedback");
+    expect(searchShows("bbc radio 4").shows.map((s) => s.name)).toContain("Feedback");
   });
   it("every entry is complete and well formed", () => {
     for (const s of shows) {

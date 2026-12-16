@@ -113,7 +113,7 @@ export default function App() {
       </main>
 
       <footer className="text-center text-sm text-white/80 mt-6 max-w-[700px]">
-        BBC World Service shows. This is an independent site, not run by the BBC or WhatsApp.
+        BBC radio shows. This is an independent site, not run by the BBC or WhatsApp.
       </footer>
     </div>
   );
