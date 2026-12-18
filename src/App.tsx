@@ -8,6 +8,11 @@ function formatDate(iso: string): string {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
+/** A decorative emoji that screen readers skip. Never used in show names. */
+function E({ children }: { children: string }) {
+  return <span aria-hidden="true">{children} </span>;
+}
+
 /** Shows a link as its address without https:// or www. */
 function WebLink({ url, className }: { url: string; className?: string }) {
   const label = url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -24,17 +29,26 @@ function ShowResult({ show, best }: { show: Show; best: boolean }) {
       <p className={best ? "animate-charcter text-3xl sm:text-4xl" : "text-2xl font-bold text-[#075e54]"}>
         {show.name}
       </p>
-      <p className="text-lg mt-1 tracking-wide text-[#075e54]">{formatNumber(show.whatsapp)}</p>
+      <p className="text-lg mt-1 tracking-wide text-[#075e54]">
+        <E>📱</E>
+        {formatNumber(show.whatsapp)}
+      </p>
       {show.website && (
-        <p className="mt-1">
+        <p className="mt-1 text-sm">
+          <E>🌐</E>
           <WebLink url={show.website} className="text-sm text-[#128c7e]" />
         </p>
       )}
-      {show.note && <p className="text-base mt-2 italic">{show.note}</p>}
+      {show.note && (
+        <p className="text-base mt-2 italic">
+          <E>💡</E>
+          {show.note}
+        </p>
+      )}
       <a href={waLink(show)} target="_blank" rel="noopener noreferrer" className="wmw-btn mt-4">
         💬 Message on WhatsApp
       </a>
-      <p className="text-sm mt-2 text-[#4a4a4a]">Number last checked {formatDate(show.lastChecked)}</p>
+      <p className="text-sm mt-2 text-[#4a4a4a]"><E>🗓️</E>Number last checked {formatDate(show.lastChecked)}</p>
     </li>
   );
 }
@@ -73,7 +87,7 @@ export default function App() {
           What's My WhatsApp?
         </h1>
         <p className="text-xl text-center mt-3">
-          Heard a show on the radio? Find it here and message it on{" "}
+          <E>📻</E>Heard a show on the radio? Find it here and message it on{" "}
           <span className="text-[#097d70] font-bold italic">WhatsApp</span> in one tap.
         </p>
 
@@ -83,7 +97,7 @@ export default function App() {
             (document.activeElement as HTMLElement | null)?.blur();
           }} role="search">
           <label className="wmw-label text-center" htmlFor="search">
-            Who are you trying to find?
+            <E>🔍</E>Who are you trying to find?
           </label>
           <input
             id="search"
@@ -104,6 +118,7 @@ export default function App() {
           {typed && (result.mode === "station" || (result.mode === "number" && results.length > 1)) && (
             <>
               <p className="text-center text-xl font-bold text-[#075e54] mb-3">
+                <E>{result.mode === "station" ? "📻" : "📱"}</E>
                 {result.mode === "station" ? `${result.label}: ` : "This number belongs to "}
                 {results.length} {results.length === 1 ? "show" : "shows"}
               </p>
@@ -123,6 +138,7 @@ export default function App() {
           )}
           {typed && results.length === 0 && (
             <p className="text-center text-lg">
+              <E>🤔</E>
               {result.mode === "number"
                 ? `No show has a number containing "${query.trim()}".`
                 : `No show found for "${query.trim()}". Try another spelling or part of the name.`}
