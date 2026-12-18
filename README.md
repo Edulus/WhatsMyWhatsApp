@@ -7,7 +7,7 @@ Stage 1 covers BBC World Service programmes. See `docs/PLAN.md` for the vision a
 
 - A static website: React, TypeScript, Vite and Tailwind. No server, no database.
 - The show list lives in `src/data/shows.json`. Only Edward edits it.
-- Search forgives misspellings and partial names (Fuse.js). Typing a station, like "BBC", lists all its shows.
+- Search forgives misspellings and partial names (Fuse.js). Typing a station, like "BBC", lists all its shows. Typing a number, or part of one (any of +44, 0 or +44 (0) forms), finds the shows that use it.
 - The button opens WhatsApp with a `https://wa.me/<number>` click-to-chat link.
 
 ## Adding or updating a show

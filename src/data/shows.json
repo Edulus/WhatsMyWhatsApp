@@ -127,5 +127,17 @@
     "lastChecked": "2026-12-16",
     "note": "Voice notes and calls welcome.",
     "source": "https://podcasts.apple.com/us/podcast/feedback/id323350266"
+  },
+  {
+    "name": "Have Your Say",
+    "station": "BBC News",
+    "whatsapp": "447756165803",
+    "lastChecked": "2026-12-18",
+    "aliases": [
+      "BBC Have Your Say",
+      "Your Voice"
+    ],
+    "note": "For sending news stories, photos and videos to BBC News.",
+    "source": "https://www.bbc.co.uk/news/articles/cp08467m0zzo"
   }
 ]

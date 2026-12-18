@@ -63,6 +63,32 @@ describe("station search", () => {
   });
 });
 
+describe("number search", () => {
+  const list: Show[] = [
+    { name: "Alpha", station: ws, whatsapp: "447756165803", lastChecked: "2026-01-01" },
+    { name: "Beta", station: ws, whatsapp: "443306783033", lastChecked: "2026-01-01" },
+    { name: "Gamma", station: ws, whatsapp: "443306783033", lastChecked: "2026-01-01" },
+  ];
+  const find = makeSearcher(list);
+  const hit = (q: string) => find(q).shows.map((s) => s.name);
+  it("finds a full number in any common form", () => {
+    expect(hit("+44 7756 165803")).toEqual(["Alpha"]);
+    expect(hit("+44 (0) 7756 165803")).toEqual(["Alpha"]);
+    expect(hit("07756 165803")).toEqual(["Alpha"]);
+    expect(hit("447756165803")).toEqual(["Alpha"]);
+  });
+  it("finds a partial number", () => {
+    expect(hit("165803")).toEqual(["Alpha"]);
+    expect(hit("0330 678")).toEqual(["Beta", "Gamma"]);
+    expect(find("3033").mode).toBe("number");
+  });
+  it("needs at least 3 digits and only number characters", () => {
+    expect(find("12").mode).not.toBe("number");
+    expect(find("bbc radio 4").mode).not.toBe("number");
+  });
+  it("returns nothing for an unknown number", () => expect(hit("999999")).toEqual([]));
+});
+
 describe("helpers", () => {
   it("normalises accents", () => expect(normalise("Café  Ñews")).toBe("cafe news"));
   it("builds digit-only wa.me links", () =>

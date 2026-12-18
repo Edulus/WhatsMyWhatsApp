@@ -34,7 +34,27 @@ export function normalise(text: string): string {
 
 export type SearchResult =
   | { mode: "station"; label: string; shows: Show[] }
-  | { mode: "name"; shows: Show[] };
+  | { mode: "name"; shows: Show[] }
+  | { mode: "number"; shows: Show[] };
+
+/** A query that is only digits and phone punctuation, with at least 3 digits. */
+export function looksLikeNumber(query: string): boolean {
+  return /^[\d\s+().-]+$/.test(query.trim()) && query.replace(/\D/g, "").length >= 3;
+}
+
+/**
+ * Shows whose number contains the typed digits. Understands the forms people
+ * hear or write: +44 7756..., 07756... and +44 (0) 7756....
+ */
+export function searchByNumber(list: Show[], query: string): Show[] {
+  const d = query.replace(/\D/g, "");
+  const forms = new Set([d]);
+  if (d.startsWith("440")) forms.add("44" + d.slice(3)); // +44 (0) 7756...
+  if (d.startsWith("0")) forms.add(d.slice(1)); // 07756..., matched inside the number
+  return list
+    .filter((s) => [...forms].some((f) => f.length >= 3 && s.whatsapp.includes(f)))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
 
 /**
  * If the query starts with a station name, or the start of one ("bbc", "bbc wor"),
@@ -86,6 +106,8 @@ export function makeSearcher(list: Show[]) {
   const byName = (a: Show, b: Show) => a.name.localeCompare(b.name);
 
   return (query: string, limit = 3): SearchResult => {
+    if (looksLikeNumber(query)) return { mode: "number", shows: searchByNumber(list, query) };
+
     const q = normalise(query);
     if (q.length < 2) return { mode: "name", shows: [] };
 

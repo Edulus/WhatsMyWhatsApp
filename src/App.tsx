@@ -73,7 +73,7 @@ export default function App() {
             id="search"
             type="search"
             className="wmw-input"
-            placeholder="e.g. Outlook, or BBC"
+            placeholder="Show name, BBC, or a number"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
@@ -85,10 +85,11 @@ export default function App() {
         </form>
 
         <div className="mt-8" aria-live="polite">
-          {typed && result.mode === "station" && (
+          {typed && (result.mode === "station" || (result.mode === "number" && results.length > 1)) && (
             <>
               <p className="text-center text-xl font-bold text-[#075e54] mb-3">
-                {result.label}: {results.length} {results.length === 1 ? "show" : "shows"}
+                {result.mode === "station" ? `${result.label}: ` : "This number belongs to "}
+                {results.length} {results.length === 1 ? "show" : "shows"}
               </p>
               <ul>
                 {results.map((show) => (
@@ -97,7 +98,7 @@ export default function App() {
               </ul>
             </>
           )}
-          {typed && result.mode === "name" && results.length > 0 && (
+          {typed && (result.mode === "name" || (result.mode === "number" && results.length === 1)) && results.length > 0 && (
             <ul className="space-y-5">
               {results.map((show, i) => (
                 <ShowResult key={show.name} show={show} best={i === 0} />
@@ -106,7 +107,9 @@ export default function App() {
           )}
           {typed && results.length === 0 && (
             <p className="text-center text-lg">
-              No show found for "{query.trim()}". Try another spelling or part of the name.
+              {result.mode === "number"
+                ? `No show has a number containing "${query.trim()}".`
+                : `No show found for "${query.trim()}". Try another spelling or part of the name.`}
             </p>
           )}
         </div>
