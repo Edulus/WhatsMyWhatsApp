@@ -114,6 +114,7 @@ describe("shows.json", () => {
     expect(searchShows("bbc radio").mode).toBe("station");
     expect(first("archers")).toBe("The Archers Podcast");
     expect(first("weekend")).toBe("Weekend");
+    expect(first("bbc os")).toBe("Outside Source");
     expect(first("sounds of the sixties")).toBe("Sounds of the 60s");
     expect(list("0330 123 9480")).toEqual(["Newscast", "The Global Story"]);
   });
