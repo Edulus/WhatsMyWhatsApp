@@ -110,6 +110,13 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .animate-charcter {
+    background-image: linear-gradient(
+      -225deg,
+      #25d366 0%,
+      #128c7e 29%,
+      #34b7f1 67%,
+      #075e54 100%
+    );
     animation: textclip 2s linear infinite;
   }
 }
