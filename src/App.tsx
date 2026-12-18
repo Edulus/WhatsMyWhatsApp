@@ -81,12 +81,12 @@ export default function App() {
   const typed = query.trim().length >= 2;
 
   return (
-    <div className="flex flex-col items-center px-4 py-8 min-h-screen">
-      <main className="wmw-card w-full max-w-[700px] p-6 sm:p-8 h-fit">
+    <div className="flex flex-col items-center px-3 py-5 sm:px-4 sm:py-8 min-h-screen">
+      <main className="wmw-card w-full max-w-[700px] p-4 sm:p-8 h-fit">
         <h1 className="gradient-title text-center text-4xl sm:text-6xl leading-tight">
           What's My WhatsApp?
         </h1>
-        <p className="text-xl text-center mt-3">
+        <p className="text-lg sm:text-xl text-center mt-3">
           <E>📻</E>Heard a show on the radio? Find it here and message it on{" "}
           <span className="text-[var(--wa-teal)] font-bold italic">WhatsApp</span> in one tap.
         </p>
@@ -97,16 +97,15 @@ export default function App() {
             (document.activeElement as HTMLElement | null)?.blur();
           }} role="search">
           <label className="wmw-label text-center" htmlFor="search">
-            <E>🔍</E>Who are you trying to find?
+            <E>🔍</E>Find a radio show
           </label>
           <input
             id="search"
             type="search"
             className="wmw-input"
-            placeholder="Show name, BBC, or a number"
+            placeholder="Show, station or number"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            autoFocus
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
@@ -114,7 +113,7 @@ export default function App() {
           />
         </form>
 
-        <div className="mt-8" aria-live="polite">
+        <div className="mt-6 sm:mt-8 empty:mt-0 [overflow-wrap:anywhere]" aria-live="polite">
           {typed && (result.mode === "station" || (result.mode === "number" && results.length > 1)) && (
             <>
               <p className="text-center text-xl font-bold text-[#075e54] mb-3">
