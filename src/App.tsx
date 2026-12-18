@@ -81,7 +81,7 @@ export default function App() {
   const typed = query.trim().length >= 2;
 
   return (
-    <div className="flex flex-col items-center px-3 py-5 sm:px-4 sm:py-8 min-h-screen">
+    <div className="flex min-h-dvh flex-col items-center justify-center px-3 py-5 sm:px-4 sm:py-8">
       <main className="wmw-card w-full max-w-[700px] p-4 sm:p-8 h-fit">
         <h1 className="gradient-title text-center text-4xl sm:text-6xl leading-tight">
           What's My WhatsApp?

@@ -16,10 +16,6 @@ html {
   min-height: 100%;
 }
 
-body {
-  min-height: 100vh;
-}
-
 .gradient-title {
   font-weight: 700;
   background-image: linear-gradient(0deg, #064b41, #107039);
