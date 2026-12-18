@@ -3,6 +3,7 @@
     "name": "Outside Source",
     "station": "BBC World Service",
     "whatsapp": "447730751925",
+    "website": "https://www.bbc.co.uk/programmes/p01k2bx3",
     "lastChecked": "2026-12-10",
     "source": "https://www.bbc.com/programmes/p01k2bx3",
     "aliases": [
@@ -14,6 +15,7 @@
     "name": "Outlook",
     "station": "BBC World Service",
     "whatsapp": "443306782707",
+    "website": "https://www.bbc.co.uk/programmes/p002vsxt",
     "lastChecked": "2026-12-10",
     "source": "https://bbc.co.uk/programmes/articles/kPhfJwBwRWrSGnjJZlRJdL/getting-in-touch-with-outlook"
   },
@@ -28,6 +30,7 @@
     "name": "World Business Report",
     "station": "BBC World Service",
     "whatsapp": "443306783033",
+    "website": "https://www.bbc.co.uk/programmes/p00fvhj7",
     "lastChecked": "2026-12-10",
     "aliases": [
       "WBR"
@@ -53,6 +56,7 @@
     "name": "Tech Life",
     "station": "BBC World Service",
     "whatsapp": "443301230320",
+    "website": "https://www.bbc.co.uk/programmes/p01plr2p",
     "lastChecked": "2026-12-10",
     "aliases": [
       "TechLife"
@@ -63,6 +67,7 @@
     "name": "The Global Story",
     "station": "BBC World Service",
     "whatsapp": "443301239480",
+    "website": "https://www.bbc.co.uk/programmes/w3ct6dv7",
     "lastChecked": "2026-12-10",
     "aliases": [
       "Global Story"
@@ -83,6 +88,7 @@
     "name": "Dear Daughter",
     "station": "BBC World Service",
     "whatsapp": "448000304404",
+    "website": "https://www.bbcworldservice.com/deardaughter",
     "lastChecked": "2026-12-10",
     "source": "https://www.bbc.co.uk/programmes/articles/3ZFHNV8v7qgTm1zbKbkwsvR/dear-daughter-privacy-notice"
   },
@@ -136,6 +142,7 @@
     "name": "Have Your Say",
     "station": "BBC News",
     "whatsapp": "447756165803",
+    "website": "https://www.bbc.com/news/world-30821245",
     "lastChecked": "2026-12-18",
     "aliases": [
       "BBC Have Your Say",
@@ -148,6 +155,7 @@
     "name": "Radio 1's Indie Show",
     "station": "BBC Radio 1",
     "whatsapp": "443700100100",
+    "website": "https://www.bbc.co.uk/programmes/m00008zy",
     "lastChecked": "2026-12-18",
     "aliases": [
       "Indie Show"
@@ -159,6 +167,7 @@
     "name": "Radio 1 Group Chat",
     "station": "BBC Radio 1",
     "whatsapp": "443700100100",
+    "website": "https://www.bbc.co.uk/programmes/m0020fkp",
     "lastChecked": "2026-12-18",
     "aliases": [
       "Group Chat with Vicky and Charley"
@@ -181,6 +190,7 @@
     "name": "Sounds of the 60s",
     "station": "BBC Radio 2",
     "whatsapp": "448000288291",
+    "website": "https://www.bbc.co.uk/programmes/b006wqlv",
     "lastChecked": "2026-12-18",
     "aliases": [
       "Sounds of the Sixties",
@@ -193,6 +203,7 @@
     "name": "Now Playing @6Music",
     "station": "BBC Radio 6 Music",
     "whatsapp": "443700100600",
+    "website": "https://www.bbc.co.uk/programmes/b00zw9nx",
     "lastChecked": "2026-12-18",
     "aliases": [
       "Now Playing 6 Music"

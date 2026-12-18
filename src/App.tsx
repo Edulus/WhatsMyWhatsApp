@@ -8,6 +8,16 @@ function formatDate(iso: string): string {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
+/** Shows a link as its address without https:// or www. */
+function WebLink({ url, className }: { url: string; className?: string }) {
+  const label = url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className={`underline break-all ${className ?? ""}`}>
+      {label}
+    </a>
+  );
+}
+
 function ShowResult({ show, best }: { show: Show; best: boolean }) {
   return (
     <li className={`text-center ${best ? "" : "border-t border-[#128c7e33] pt-5"}`}>
@@ -15,6 +25,11 @@ function ShowResult({ show, best }: { show: Show; best: boolean }) {
         {show.name}
       </p>
       <p className="text-lg mt-1 tracking-wide text-[#075e54]">{formatNumber(show.whatsapp)}</p>
+      {show.website && (
+        <p className="mt-1">
+          <WebLink url={show.website} className="text-sm text-[#128c7e]" />
+        </p>
+      )}
       {show.note && <p className="text-base mt-2 italic">{show.note}</p>}
       <a href={waLink(show)} target="_blank" rel="noopener noreferrer" className="wmw-btn mt-4">
         💬 Message on WhatsApp
@@ -30,6 +45,7 @@ function StationRow({ show }: { show: Show }) {
       <div className="text-left">
         <p className="text-lg font-bold text-[#075e54] leading-tight">{show.name}</p>
         <p className="text-sm text-[#4a4a4a]">{formatNumber(show.whatsapp)}</p>
+        {show.website && <WebLink url={show.website} className="text-xs text-[#128c7e]" />}
       </div>
       <a
         href={waLink(show)}

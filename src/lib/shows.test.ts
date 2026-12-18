@@ -125,6 +125,7 @@ describe("shows.json", () => {
       expect(s.whatsapp).toMatch(/^\d{8,15}$/);
       expect(s.lastChecked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       if (s.source) expect(s.source).toMatch(/^https?:\/\//);
+      if (s.website) expect(s.website).toMatch(/^https:\/\//);
     }
   });
   it("has no duplicate names", () => {

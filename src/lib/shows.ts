@@ -9,6 +9,8 @@ export type Show = {
   station: string;
   /** WhatsApp number in international format, digits only, no + or spaces, e.g. "447700900123". */
   whatsapp: string;
+  /** Optional: the show's own web page, shown under the number. */
+  website?: string;
   /** Date the number was last checked against a public source, YYYY-MM-DD. */
   lastChecked: string;
   /** Optional: other names listeners might type, e.g. a short form. */
