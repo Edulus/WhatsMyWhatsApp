@@ -235,5 +235,25 @@
       "The Archers"
     ],
     "source": "https://www.bbc.co.uk/sounds/play/m0036myl"
+  },
+  {
+    "name": "Game's Gone: The Steve Bracknall Podcast",
+    "station": "BBC Radio 5 Live",
+    "whatsapp": "448007831997",
+    "lastChecked": "2026-12-18",
+    "aliases": [
+      "Game's Gone",
+      "Games Gone",
+      "Steve Bracknall"
+    ],
+    "note": "This chat opens under the name BBC Steve Bracknall.",
+    "source": "https://www.bbc.co.uk/5live"
+  },
+  {
+    "name": "Football Daily",
+    "station": "BBC Radio 5 Live",
+    "whatsapp": "448000289369",
+    "lastChecked": "2026-12-18",
+    "source": "https://www.bbc.co.uk/5live"
   }
 ]
