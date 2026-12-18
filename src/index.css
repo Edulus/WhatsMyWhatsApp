@@ -3,8 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --wa-green: #25d366;
-  --wa-teal: #128c7e;
+  --wa-teal: #086b5e;
   --wa-dark: #075e54;
   --wa-bubble: #dcf8c6;
   --wa-card: #ddf3cc;
@@ -23,7 +22,7 @@ body {
 
 .gradient-title {
   font-weight: 700;
-  background-image: linear-gradient(0deg, #27b43e, #5efb7a);
+  background-image: linear-gradient(0deg, #064b41, #107039);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -54,7 +53,7 @@ body {
 }
 
 .wmw-input::placeholder {
-  color: #8b8b8b;
+  color: #565656;
 }
 
 .wmw-label {
@@ -84,7 +83,7 @@ body {
 }
 
 .wmw-btn:hover:not(:disabled) {
-  background-color: var(--wa-green);
+  background-color: var(--wa-dark);
   box-shadow: 0 5px 15px rgba(11, 20, 26, 0.35);
 }
 
@@ -96,18 +95,23 @@ body {
 .animate-charcter {
   background-image: linear-gradient(
     -225deg,
-    #25d366 0%,
-    #128c7e 29%,
-    #34b7f1 67%,
+    #107039 0%,
+    var(--wa-teal) 29%,
+    #075b84 67%,
     #075e54 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: textclip 2s linear infinite;
   font-weight: 700;
   font-style: italic;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-charcter {
+    animation: textclip 2s linear infinite;
+  }
 }
 
 @keyframes textclip {

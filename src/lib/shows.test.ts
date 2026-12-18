@@ -77,6 +77,11 @@ describe("number search", () => {
     expect(hit("07756 165803")).toEqual(["Alpha"]);
     expect(hit("447756165803")).toEqual(["Alpha"]);
   });
+  it("accepts 0044 with or without the optional UK zero", () => {
+    expect(hit("0044 330 678 3033")).toEqual(["Beta", "Gamma"]);
+    expect(hit("0044 (0) 7756 165803")).toEqual(["Alpha"]);
+    expect(hit("0044330")).toEqual(["Beta", "Gamma"]);
+  });
   it("finds a partial number", () => {
     expect(hit("165803")).toEqual(["Alpha"]);
     expect(hit("0330 678")).toEqual(["Beta", "Gamma"]);

@@ -46,12 +46,13 @@ export function looksLikeNumber(query: string): boolean {
 
 /**
  * Shows whose number contains the typed digits. Understands the forms people
- * hear or write: +44 7756..., 07756... and +44 (0) 7756....
+ * hear or write, including UK prefixes 0, +44, +44 (0) and 0044.
  */
 export function searchByNumber(list: Show[], query: string): Show[] {
   const d = query.replace(/\D/g, "");
   const forms = new Set([d]);
-  if (d.startsWith("440")) forms.add("44" + d.slice(3)); // +44 (0) 7756...
+  const international = d.replace(/^0044/, "44");
+  forms.add(international.replace(/^440/, "44")); // Optional UK trunk prefix, e.g. +44 (0).
   if (d.startsWith("0")) forms.add(d.slice(1)); // 07756..., matched inside the number
   return list
     .filter((s) => [...forms].some((f) => f.length >= 3 && s.whatsapp.includes(f)))

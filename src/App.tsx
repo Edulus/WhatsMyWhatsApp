@@ -36,7 +36,7 @@ function ShowResult({ show, best }: { show: Show; best: boolean }) {
       {show.website && (
         <p className="mt-1 text-sm">
           <E>🌐</E>
-          <WebLink url={show.website} className="text-sm text-[#128c7e]" />
+          <WebLink url={show.website} className="text-sm text-[var(--wa-teal)]" />
         </p>
       )}
       {show.note && (
@@ -59,7 +59,7 @@ function StationRow({ show }: { show: Show }) {
       <div className="text-left">
         <p className="text-lg font-bold text-[#075e54] leading-tight">{show.name}</p>
         <p className="text-sm text-[#4a4a4a]">{formatNumber(show.whatsapp)}</p>
-        {show.website && <WebLink url={show.website} className="text-xs text-[#128c7e]" />}
+        {show.website && <WebLink url={show.website} className="text-xs text-[var(--wa-teal)]" />}
       </div>
       <a
         href={waLink(show)}
@@ -88,7 +88,7 @@ export default function App() {
         </h1>
         <p className="text-xl text-center mt-3">
           <E>📻</E>Heard a show on the radio? Find it here and message it on{" "}
-          <span className="text-[#097d70] font-bold italic">WhatsApp</span> in one tap.
+          <span className="text-[var(--wa-teal)] font-bold italic">WhatsApp</span> in one tap.
         </p>
 
         <form className="mt-6 max-w-md mx-auto" onSubmit={(e) => {
