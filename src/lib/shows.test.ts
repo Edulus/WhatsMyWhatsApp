@@ -108,6 +108,14 @@ describe("shows.json", () => {
     expect(ws.length).toBe(shows.filter((s) => s.station === "BBC World Service").length);
     expect(ws.map((s) => s.name)).not.toContain("Feedback");
     expect(searchShows("bbc radio 4").shows.map((s) => s.name)).toContain("Feedback");
+    const list = (q: string) => searchShows(q).shows.map((s) => s.name);
+    expect(list("radio 2")).toEqual(["Radio 2 studio line", "Sounds of the 60s"]);
+    expect(list("bbc radio 1")).toEqual(["Radio 1 Group Chat", "Radio 1's Indie Show"]);
+    expect(searchShows("bbc radio").mode).toBe("station");
+    expect(first("archers")).toBe("The Archers Podcast");
+    expect(first("weekend")).toBe("Weekend");
+    expect(first("sounds of the sixties")).toBe("Sounds of the 60s");
+    expect(list("0330 123 9480")).toEqual(["Newscast", "The Global Story"]);
   });
   it("every entry is complete and well formed", () => {
     for (const s of shows) {

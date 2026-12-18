@@ -139,5 +139,86 @@
     ],
     "note": "For sending news stories, photos and videos to BBC News.",
     "source": "https://www.bbc.co.uk/news/articles/cp08467m0zzo"
+  },
+  {
+    "name": "Radio 1's Indie Show",
+    "station": "BBC Radio 1",
+    "whatsapp": "443700100100",
+    "lastChecked": "2026-12-18",
+    "aliases": [
+      "Indie Show"
+    ],
+    "note": "Message during the show.",
+    "source": "https://www.bbc.co.uk/programmes/m00008zy/contact"
+  },
+  {
+    "name": "Radio 1 Group Chat",
+    "station": "BBC Radio 1",
+    "whatsapp": "443700100100",
+    "lastChecked": "2026-12-18",
+    "aliases": [
+      "Group Chat with Vicky and Charley"
+    ],
+    "note": "Message during the show.",
+    "source": "https://www.bbc.co.uk/programmes/m0020fkp/contact"
+  },
+  {
+    "name": "Radio 2 studio line",
+    "station": "BBC Radio 2",
+    "whatsapp": "448000288291",
+    "lastChecked": "2026-12-18",
+    "aliases": [
+      "Radio 2 studio"
+    ],
+    "note": "Shared by Radio 2 shows. Message during the show.",
+    "source": "https://www.bbc.co.uk/programmes/articles/3MhDvs4L5c7Tw7FXkSmXYBY/about-radio-2"
+  },
+  {
+    "name": "Sounds of the 60s",
+    "station": "BBC Radio 2",
+    "whatsapp": "448000288291",
+    "lastChecked": "2026-12-18",
+    "aliases": [
+      "Sounds of the Sixties",
+      "Tony Blackburn"
+    ],
+    "note": "During the show only.",
+    "source": "https://www.bbc.co.uk/programmes/b006wqlv/contact"
+  },
+  {
+    "name": "Now Playing @6Music",
+    "station": "BBC Radio 6 Music",
+    "whatsapp": "443700100600",
+    "lastChecked": "2026-12-18",
+    "aliases": [
+      "Now Playing 6 Music"
+    ],
+    "note": "Message during the show.",
+    "source": "https://www.bbc.co.uk/programmes/b00zw9nx/contact"
+  },
+  {
+    "name": "Newscast",
+    "station": "BBC News",
+    "whatsapp": "443301239480",
+    "lastChecked": "2026-12-18",
+    "source": "https://www.bbc.co.uk/sounds/play/p0pt68d6"
+  },
+  {
+    "name": "Weekend",
+    "station": "BBC World Service",
+    "whatsapp": "447786205085",
+    "lastChecked": "2026-12-18",
+    "source": "https://www.bbc.co.uk/sounds/play/w1730c5yb3lsg8k"
+  },
+  {
+    "name": "The Archers Podcast",
+    "station": "BBC Radio 4",
+    "whatsapp": "448000289044",
+    "lastChecked": "2026-12-18",
+    "aliases": [
+      "Archers Podcast",
+      "The Archers"
+    ],
+    "source": "https://www.bbc.co.uk/sounds/play/m0036myl"
   }
 ]
